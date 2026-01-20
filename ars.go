@@ -1,14 +1,14 @@
 package main
 
 import "fmt"
-var data int
 
 func main() {
+    // Запускаем горутину (Воркера)
+    go func() {
+        fmt.Println("Я работаю!") // Это никогда не напечатается
+    }()
 
-go func() {
-data++
-}()
-if data == 0 {
-fmt.Printf("the value is %v.\n", data)
-}
+    fmt.Println("Main закончил")
+    // Main дошла до конца. Программа закрывается.
+    // Воркер даже не успел проснуться и дойти до процессора.
 }
